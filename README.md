@@ -1,0 +1,13 @@
+# Portfolio
+
+Personal site of Rivka Hansave: projects, experience, CV and contact.
+
+    npm install
+    npm run dev        # http://localhost:3000
+    npm run lint
+    npm run typecheck
+    npm run build
+
+- `content/` holds all the text. Add a project, or a GitHub link, in `content/projects.ts`.
+- `components/Slabs.tsx` draws the layer illustrations as SVG.
+- `app/` holds the pages. Every page is generated as static HTML at build time.
