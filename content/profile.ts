@@ -4,7 +4,7 @@ export const profile = {
   name: "Rivka Hansave",
   role: "Software developer",
   email: "RivkiHansave@gmail.com",
-  cv: "/Rivka_Hansave_CV.pdf",
+  cv: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/Rivka_Hansave_CV.pdf`,
 };
 
 export const jobs = [
