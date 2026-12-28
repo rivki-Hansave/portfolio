@@ -20,8 +20,8 @@ export function Slabs({ layers, className }: { layers: Layer[]; className?: stri
     >
       <polygon
         points={`${CX},${height - 2 * H - 4} ${CX + W + 24},${height - H - 4} ${CX},${height - 4} ${CX - W - 24},${height - H - 4}`}
-        fill="#14163a"
-        opacity="0.16"
+        fill="#000000"
+        opacity="0.28"
       />
       {slabs.map(({ label, fill, side, ink, y }) => {
         const mid = y + H;
@@ -34,14 +34,14 @@ export function Slabs({ layers, className }: { layers: Layer[]; className?: stri
             <polygon points={`${CX + W},${mid} ${CX},${front} ${CX},${front + T} ${CX + W},${mid + T}`} fill={side} />
             <polygon
               points={`${CX + W},${mid} ${CX},${front} ${CX},${front + T} ${CX + W},${mid + T}`}
-              fill="#14163a"
+              fill="#10231f"
               opacity="0.22"
             />
             <text
               transform={`matrix(1 0.5 0 1 ${CX - W + 16} ${mid + 38})`}
               fill={ink}
               fontSize="21"
-              fontWeight="700"
+              fontWeight="500"
             >
               {label}
             </text>
@@ -55,14 +55,14 @@ export function Slabs({ layers, className }: { layers: Layer[]; className?: stri
 
 /** A small page layout lying flat on the top slab. */
 function Screen({ y, dark }: { y: number; dark: boolean }) {
-  const line = dark ? "#ffffff" : "#14163a";
+  const line = dark ? "#ffffff" : "#10231f";
   return (
     <g transform={`matrix(${W / 100} ${H / 100} ${-W / 100} ${H / 100} ${CX} ${y})`}>
       <rect x="10" y="10" width="80" height="9" rx="2" fill={line} />
-      <rect x="10" y="27" width="36" height="30" rx="2" fill="#35b5b0" />
+      <rect x="10" y="27" width="36" height="30" rx="2" fill="#d3b47c" />
       <rect x="54" y="29" width="36" height="5" rx="2" fill={line} />
       <rect x="54" y="39" width="28" height="5" rx="2" fill={line} opacity="0.5" />
-      <rect x="54" y="49" width="18" height="8" rx="2" fill="#f08a68" />
+      <rect x="54" y="49" width="18" height="8" rx="2" fill="#557168" />
       <rect x="10" y="66" width="22" height="24" rx="2" fill={line} opacity="0.2" />
       <rect x="39" y="66" width="22" height="24" rx="2" fill={line} opacity="0.2" />
       <rect x="68" y="66" width="22" height="24" rx="2" fill={line} opacity="0.2" />

@@ -8,21 +8,22 @@ const nav = [
   { label: "Contact", href: "/#contact" },
 ];
 
-/** The page frame: name and menu on top, a tinted band that opens the page, then the content. */
-export function Shell({ intro, children }: { intro: React.ReactNode; children: React.ReactNode }) {
+type Props = { intro: React.ReactNode; outro?: React.ReactNode; children?: React.ReactNode };
+
+/** The page frame: name and menu, a green opening, the content, and an optional green closing. */
+export function Shell({ intro, outro, children }: Props) {
   return (
     <>
-      <header className="z-10 bg-white sm:sticky sm:top-0">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-8 py-3 sm:py-4">
-          <Link href="/" className="inline-flex items-center gap-3 text-xl font-semibold">
-            <Mark />
+      <header className="on-green z-10 bg-green text-white sm:sticky sm:top-0">
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-10 border-b border-white/15 py-4">
+          <Link href="/" className="font-display text-2xl sm:text-3xl">
             {profile.name}
           </Link>
           <nav aria-label="Main">
-            <ul className="flex flex-wrap gap-x-6 sm:gap-x-9">
+            <ul className="flex flex-wrap gap-x-6 sm:gap-x-10">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="block py-2.5 font-medium hover:text-teal">
+                  <Link href={item.href} className="block py-2.5 hover:text-gold">
                     {item.label}
                   </Link>
                 </li>
@@ -32,22 +33,13 @@ export function Shell({ intro, children }: { intro: React.ReactNode; children: R
         </div>
       </header>
       <main id="main">
-        <div className="bg-tint">
-          <div className="wrap py-12 sm:py-16">{intro}</div>
+        <div className="on-green bg-green text-white">
+          <div className="wrap py-20 sm:py-32">{intro}</div>
         </div>
-        <div className="wrap py-12 sm:py-16">{children}</div>
+        {children && <div className="wrap py-20 sm:py-28">{children}</div>}
+        {outro}
       </main>
-      <footer className="wrap py-8 text-sm text-soft">Built with Next.js, TypeScript and Tailwind CSS.</footer>
+      <footer className="wrap py-10 text-soft">Built with Next.js, TypeScript and Tailwind CSS.</footer>
     </>
-  );
-}
-
-function Mark() {
-  return (
-    <svg viewBox="0 0 32 32" className="size-11" aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="#14163a" />
-      <path d="M16 14l10 5-10 5-10-5z" fill="#35b5b0" />
-      <path d="M16 7l10 5-10 5-10-5z" fill="#fff" />
-    </svg>
   );
 }

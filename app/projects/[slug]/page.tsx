@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Picture } from "@/components/Picture";
@@ -24,17 +23,16 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
   const group = projects.filter((p) => p.atWork === project.atWork);
   const next = group[(group.indexOf(project) + 1) % group.length];
-  const [cover, ...more] = project.screenshots ?? [];
 
   return (
     <Shell
       intro={
         <>
-          <h1 className="text-4xl leading-tight font-semibold sm:text-6xl">{project.name}</h1>
-          <p className="mt-2 text-soft">{project.context}</p>
-          <p className="mt-5 max-w-xl text-lg">{project.summary}</p>
+          <h1 className="text-5xl leading-tight sm:text-8xl">{project.name}</h1>
+          <p className="mt-4 text-xl text-gold">{project.context}</p>
+          <p className="mt-8 max-w-2xl text-xl text-white/85 sm:text-2xl">{project.summary}</p>
           {project.links?.map((link) => (
-            <a key={link.href} className="button mt-7 mr-3" href={link.href} target="_blank" rel="noopener">
+            <a key={link.href} className="button mt-10 mr-3" href={link.href} target="_blank" rel="noopener">
               {link.label}
             </a>
           ))}
@@ -42,37 +40,25 @@ export default async function ProjectPage({ params }: Props) {
       }
     >
       <figure>
-        <div
-          style={{ backgroundColor: project.ground }}
-          className="flex min-h-72 items-center justify-center rounded-xl p-[6%] sm:min-h-96"
-        >
-          <Picture project={project} priority />
-        </div>
-        {cover && <figcaption className="mt-3 text-sm text-soft">{cover.caption}</figcaption>}
+        <Picture project={project} large />
+        {project.screenshotsNote && <figcaption className="mt-4 text-soft">{project.screenshotsNote}</figcaption>}
       </figure>
 
-      <h2 className="mt-16 text-3xl font-semibold">What I built</h2>
-      <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+      <h2 className="mt-24 text-4xl sm:text-6xl">What I built</h2>
+      <ul className="mt-12 grid gap-x-16 gap-y-12 sm:grid-cols-2">
         {project.built.map((item) => (
-          <li key={item.title}>
-            <h3 className="text-xl font-semibold">{item.title}</h3>
-            <p className="mt-1">{item.text}</p>
+          <li key={item.title} className="border-t border-line pt-6">
+            <h3 className="text-2xl">{item.title}</h3>
+            <p className="mt-2 text-soft">{item.text}</p>
           </li>
         ))}
       </ul>
 
-      {more.map((shot) => (
-        <figure key={shot.caption} className="mt-16">
-          <Image src={shot.src} alt={shot.alt} className="w-full border border-panel" />
-          <figcaption className="mt-3 text-sm text-soft">{shot.caption}</figcaption>
-        </figure>
-      ))}
-
-      <h2 className="mt-16 text-2xl font-semibold">Built with</h2>
-      <p className="mt-2 text-lg">{project.stack.join(", ")}</p>
-      <p className="mt-16">
+      <h2 className="mt-24 text-4xl">Built with</h2>
+      <p className="mt-4 text-xl">{project.stack.join(", ")}</p>
+      <p className="mt-20">
         {project.atWork ? "More from my experience:" : "Next project:"}{" "}
-        <Link className="font-semibold underline underline-offset-4" href={`/projects/${next.slug}`}>
+        <Link className="textlink" href={`/projects/${next.slug}`}>
           {next.name}
         </Link>
       </p>
