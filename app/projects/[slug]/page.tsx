@@ -27,11 +27,11 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <Shell
-      panel={
+      intro={
         <>
-          <h1 className="text-4xl leading-tight font-semibold">{project.name}</h1>
+          <h1 className="text-4xl leading-tight font-semibold sm:text-6xl">{project.name}</h1>
           <p className="mt-2 text-soft">{project.context}</p>
-          <p className="mt-5 max-w-md">{project.summary}</p>
+          <p className="mt-5 max-w-xl text-lg">{project.summary}</p>
           {project.links?.map((link) => (
             <a key={link.href} className="button mt-7 mr-3" href={link.href} target="_blank" rel="noopener">
               {link.label}
@@ -43,7 +43,7 @@ export default async function ProjectPage({ params }: Props) {
       <figure>
         <div
           style={{ backgroundColor: project.ground }}
-          className="flex min-h-72 items-center justify-center p-[7%] sm:min-h-96"
+          className="flex min-h-72 items-center justify-center rounded-xl p-[6%] sm:min-h-96"
         >
           <Picture project={project} priority />
         </div>

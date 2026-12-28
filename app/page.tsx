@@ -5,32 +5,39 @@ import { education, jobs, profile, skills } from "@/content/profile";
 import { projects } from "@/content/projects";
 
 const heading = "text-3xl font-semibold";
-const section = "scroll-mt-10 pt-24";
+const section = "pt-24";
 
 export default function Home() {
   return (
     <Shell
-      panel={
-        <>
-          <h1 className="text-4xl leading-tight font-semibold sm:text-5xl lg:text-4xl xl:text-5xl">
+      intro={
+        <div className="grid items-end gap-6 md:grid-cols-2 md:gap-12">
+          <h1 className="text-5xl leading-[1.05] font-semibold sm:text-6xl lg:text-7xl">
             Software developer
           </h1>
-          <p className="mt-5 max-w-md">{profile.intro}</p>
-          <a className="button mt-8 bg-ink text-white hover:bg-[#30356a]" href={profile.cv} target="_blank" rel="noopener">
-            Open my CV
-          </a>
-        </>
+          <div>
+            <p className="max-w-lg text-lg">{profile.intro}</p>
+            <a
+              className="button mt-6 border-teal bg-teal text-white"
+              href={profile.cv}
+              target="_blank"
+              rel="noopener"
+            >
+              Open my CV
+            </a>
+          </div>
+        </div>
       }
     >
-      <section id="work" className="scroll-mt-10">
+      <section id="work">
         <h2 className="sr-only">Work</h2>
-        <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
+        <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2">
           {projects.map((project, i) => (
             <li key={project.slug}>
               <Link href={`/projects/${project.slug}`} className="group block">
                 <div
                   style={{ backgroundColor: project.ground }}
-                  className="flex aspect-square items-center justify-center overflow-hidden p-[9%]"
+                  className="flex aspect-[6/5] items-center justify-center overflow-hidden rounded-xl p-[7%]"
                 >
                   <Picture project={project} priority={i === 0} />
                 </div>
@@ -47,7 +54,7 @@ export default function Home() {
         <ol className="mt-8 space-y-12">
           {jobs.map((job) => (
             <li key={job.company} className="grid gap-2 sm:grid-cols-[7rem_1fr]">
-              <p className="text-xl font-semibold text-soft">{job.years}</p>
+              <p className="text-2xl font-semibold text-teal">{job.years}</p>
               <div>
                 <h3 className="text-xl font-semibold">{job.title}</h3>
                 <p className="text-soft">{job.company}</p>
@@ -62,7 +69,7 @@ export default function Home() {
         <ul className="mt-8 space-y-8">
           {education.map((item) => (
             <li key={item.title} className="grid gap-2 sm:grid-cols-[7rem_1fr]">
-              <p className="font-medium text-soft">{item.years}</p>
+              <p className="font-medium text-teal">{item.years}</p>
               <div>
                 <h3 className="text-lg font-semibold">{item.title}</h3>
                 <p className="text-soft">{item.place}</p>
@@ -85,14 +92,24 @@ export default function Home() {
       </section>
 
       <section id="contact" className={section}>
-        <div className="bg-ink px-6 py-12 text-white sm:px-12">
+        <div className="rounded-xl bg-ink px-6 py-12 text-white sm:px-12">
           <h2 className={heading}>Hiring a developer? Write to me.</h2>
           <p className="mt-3 max-w-xl text-white/80">
             Tell me about the role or the project, and I will get back to you by email.
           </p>
-          <a className="button mt-7 bg-white text-ink hover:bg-panel hover:text-ink" href={`mailto:${profile.email}`}>
-            {profile.email}
-          </a>
+          <div className="mt-7 flex flex-wrap gap-4">
+            <a className="button bg-white text-ink hover:bg-panel hover:text-ink" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+            <a
+              className="button border-white hover:bg-white hover:text-ink"
+              href={profile.cv}
+              target="_blank"
+              rel="noopener"
+            >
+              Open my CV
+            </a>
+          </div>
         </div>
       </section>
     </Shell>

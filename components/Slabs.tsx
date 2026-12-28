@@ -59,10 +59,10 @@ function Screen({ y, dark }: { y: number; dark: boolean }) {
   return (
     <g transform={`matrix(${W / 100} ${H / 100} ${-W / 100} ${H / 100} ${CX} ${y})`}>
       <rect x="10" y="10" width="80" height="9" rx="2" fill={line} />
-      <rect x="10" y="27" width="36" height="30" rx="2" fill="#7d88a9" />
+      <rect x="10" y="27" width="36" height="30" rx="2" fill="#35b5b0" />
       <rect x="54" y="29" width="36" height="5" rx="2" fill={line} />
       <rect x="54" y="39" width="28" height="5" rx="2" fill={line} opacity="0.5" />
-      <rect x="54" y="49" width="18" height="8" rx="2" fill="#30356a" />
+      <rect x="54" y="49" width="18" height="8" rx="2" fill="#f08a68" />
       <rect x="10" y="66" width="22" height="24" rx="2" fill={line} opacity="0.2" />
       <rect x="39" y="66" width="22" height="24" rx="2" fill={line} opacity="0.2" />
       <rect x="68" y="66" width="22" height="24" rx="2" fill={line} opacity="0.2" />

@@ -8,37 +8,37 @@ const nav = [
   { label: "Contact", href: "/#contact" },
 ];
 
-/** The page frame: a quiet panel that stays in place, with the content beside it. */
-export function Shell({ panel, children }: { panel: React.ReactNode; children: React.ReactNode }) {
+/** The page frame: name and menu on top, a tinted band that opens the page, then the content. */
+export function Shell({ intro, children }: { intro: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(17rem,27%)_minmax(0,1fr)]">
-      <header className="bg-panel px-6 py-8 sm:px-10 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:py-10 xl:pl-16">
-        <Link href="/" className="inline-flex items-center gap-3 font-semibold">
-          <Mark />
-          {profile.name}
-        </Link>
-        <div className="mt-10 lg:mt-20">{panel}</div>
+    <>
+      <header className="z-10 bg-white sm:sticky sm:top-0">
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-8 py-3 sm:py-4">
+          <Link href="/" className="inline-flex items-center gap-3 text-xl font-semibold">
+            <Mark />
+            {profile.name}
+          </Link>
+          <nav aria-label="Main">
+            <ul className="flex flex-wrap gap-x-6 sm:gap-x-9">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="block py-2.5 font-medium hover:text-teal">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </header>
-      <div className="px-6 sm:px-10 xl:px-20">
-        <nav aria-label="Main" className="py-5 lg:py-10">
-          <ul className="flex flex-wrap gap-x-7 sm:gap-x-10">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="block py-2.5 font-medium underline-offset-8 hover:underline">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <main id="main" className="max-w-5xl pt-4 pb-16 lg:pt-10">
-          {children}
-        </main>
-        <footer className="max-w-5xl border-t border-panel py-8 text-sm text-soft">
-          Built with Next.js, TypeScript and Tailwind CSS.
-        </footer>
-      </div>
-    </div>
+      <main id="main">
+        <div className="bg-tint">
+          <div className="wrap py-12 sm:py-16">{intro}</div>
+        </div>
+        <div className="wrap py-12 sm:py-16">{children}</div>
+      </main>
+      <footer className="wrap py-8 text-sm text-soft">Built with Next.js, TypeScript and Tailwind CSS.</footer>
+    </>
   );
 }
 
@@ -46,7 +46,7 @@ function Mark() {
   return (
     <svg viewBox="0 0 32 32" className="size-11" aria-hidden="true">
       <rect width="32" height="32" rx="9" fill="#14163a" />
-      <path d="M16 14l10 5-10 5-10-5z" fill="#7d88a9" />
+      <path d="M16 14l10 5-10 5-10-5z" fill="#35b5b0" />
       <path d="M16 7l10 5-10 5-10-5z" fill="#fff" />
     </svg>
   );

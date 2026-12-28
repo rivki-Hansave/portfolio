@@ -17,8 +17,8 @@ export type Project = {
 };
 
 const white = { fill: "#ffffff", side: "#e4e6ee", ink: "#14163a" };
-const mist = { fill: "#c3c9da", side: "#a4adc5", ink: "#14163a" };
-const slate = { fill: "#7d88a9", side: "#5d6889", ink: "#ffffff" };
+const teal = { fill: "#35b5b0", side: "#0b7a7f", ink: "#ffffff" };
+const blue = { fill: "#6f8ff0", side: "#3f5fcb", ink: "#ffffff" };
 const navy = { fill: "#30356a", side: "#14163a", ink: "#ffffff" };
 
 export const projects: Project[] = [
@@ -27,7 +27,7 @@ export const projects: Project[] = [
     name: "Atomo",
     context: "Soft Techpro, back-end developer",
     summary: "An online learning platform with courses, users and interactive lessons. I worked on part of its back end.",
-    ground: "#d3d9e6",
+    ground: "#cfdcf7",
     layers: [
       { label: "Node.js API", ...white },
       { label: "MongoDB", ...navy },
@@ -54,10 +54,10 @@ export const projects: Project[] = [
     context: "Full-stack project",
     summary:
       "A client-server system for a gym: scheduling, queue handling, and different permissions for each role.",
-    ground: "#dfe2ea",
+    ground: "#bfe4e1",
     layers: [
       { label: "React", ...white },
-      { label: "ASP.NET Core", ...slate },
+      { label: "ASP.NET Core", ...blue },
       { label: "SQL Server", ...navy },
     ],
     built: [
@@ -77,8 +77,8 @@ export const projects: Project[] = [
     ground: "#1d2050",
     layers: [
       { label: "Flutter", ...white },
-      { label: "Safety layer", ...mist },
-      { label: "Local LLM", ...slate },
+      { label: "Safety layer", ...teal },
+      { label: "Local LLM", ...blue },
       { label: "SQLCipher", ...white },
     ],
     built: [
@@ -95,10 +95,10 @@ export const projects: Project[] = [
     context: "Back-end developer, short-term projects",
     summary:
       "New back-end features for a software company's existing course system, across old and new .NET.",
-    ground: "#e8dedf",
+    ground: "#f6d5c6",
     layers: [
       { label: "Legacy MVC", ...navy },
-      { label: ".NET Core API", ...mist },
+      { label: ".NET Core API", ...teal },
     ],
     built: [
       { title: "Work in legacy code", text: "Learned an existing MVC system quickly and extended it." },
