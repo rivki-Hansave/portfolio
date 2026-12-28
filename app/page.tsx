@@ -41,31 +41,28 @@ export default function Home() {
       <section id="experience">
         <div className={band}>
           <h2 className={heading}>Experience</h2>
-          <ol className="mt-10 border-l-2 border-blue/25">
+          <ol className="mt-10 space-y-16">
             {jobs.map((job) => {
               const built = findProject(job.slug);
               return (
-                <li key={job.company} className="relative pb-16 pl-6 last:pb-0 sm:pl-12">
-                  <span aria-hidden="true" className="absolute top-2 -left-[9px] size-4 rounded-full bg-blue" />
-                  <p className="text-2xl font-semibold text-blue">{job.years}</p>
-                  <div className="mt-4 grid items-start gap-x-14 gap-y-8 md:grid-cols-2">
-                    <div>
-                      <h3 className="text-xl leading-tight font-semibold">{job.title}</h3>
-                      <p className="mt-1 text-soft">{job.company}</p>
-                      <ul className="mt-4 list-disc space-y-1.5 pl-5">
-                        {job.points.map((point) => <li key={point}>{point}</li>)}
-                      </ul>
-                      {built && (
-                        <Link
-                          href={`/projects/${built.slug}`}
-                          className="mt-5 inline-block font-semibold text-blue underline underline-offset-4 hover:no-underline"
-                        >
-                          See what I built: {built.name}
-                        </Link>
-                      )}
-                    </div>
-                    {built && <Picture project={built} />}
+                <li key={job.company} className="grid items-center gap-x-14 gap-y-8 md:grid-cols-2">
+                  <div>
+                    <p className="font-semibold text-blue">{job.years}</p>
+                    <h3 className="mt-1 text-xl leading-tight font-semibold">{job.title}</h3>
+                    <p className="mt-1 text-soft">{job.company}</p>
+                    <ul className="mt-4 list-disc space-y-1.5 pl-5">
+                      {job.points.map((point) => <li key={point}>{point}</li>)}
+                    </ul>
+                    {built && (
+                      <Link
+                        href={`/projects/${built.slug}`}
+                        className="mt-5 inline-block font-semibold text-blue underline underline-offset-4 hover:no-underline"
+                      >
+                        See what I built: {built.name}
+                      </Link>
+                    )}
                   </div>
+                  {built && <Picture project={built} />}
                 </li>
               );
             })}
@@ -73,13 +70,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="skills">
-        <div className={`${band} grid gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20`}>
-          <div>
+      <section id="education">
+        <div className={band}>
           <h2 className={heading}>Education</h2>
           <ul className="mt-8 space-y-8">
             {education.map((item) => (
-              <li key={item.title} className="grid gap-2 sm:grid-cols-[7rem_1fr]">
+              <li key={item.title} className="grid gap-2 sm:grid-cols-[8rem_1fr]">
                 <p className="font-semibold text-blue">{item.years}</p>
                 <div>
                   <h3 className="text-lg font-semibold">{item.title}</h3>
@@ -88,8 +84,11 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          </div>
-          <div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div className={band}>
           <h2 className={heading}>Skills</h2>
           <dl className="mt-6">
             {skills.map((skill) => (
@@ -99,7 +98,6 @@ export default function Home() {
               </div>
             ))}
           </dl>
-          </div>
         </div>
       </section>
 
