@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { profile } from "@/content/profile";
+import { T } from "./T";
 
 const nav = [
   { label: "Experience", href: "/#experience" },
@@ -21,14 +22,14 @@ export function Shell({ intro, bands, children }: Props) {
       <header className="z-10 bg-tint sm:sticky sm:top-0">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-8 py-3 sm:py-5">
           <Link href="/" className="text-xl font-semibold">
-            {profile.name}
+            <T>{profile.name}</T>
           </Link>
           <nav aria-label="Main">
             <ul className="flex flex-wrap gap-x-6 text-[0.95rem] sm:gap-x-10">
               {nav.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="block py-2.5 underline-offset-8 hover:text-blue hover:underline">
-                    {item.label}
+                    <T>{item.label}</T>
                   </Link>
                 </li>
               ))}
@@ -43,7 +44,7 @@ export function Shell({ intro, bands, children }: Props) {
         {bands ? children : <div className="wrap py-14 sm:py-20">{children}</div>}
       </main>
       <footer className={bands ? "bg-ink text-white/75" : "text-soft"}>
-        <p className="wrap py-8 text-sm">Built with Next.js, TypeScript and Tailwind CSS.</p>
+        <p className="wrap py-8 text-sm"><T>Built with Next.js, TypeScript and Tailwind CSS.</T></p>
       </footer>
     </>
   );

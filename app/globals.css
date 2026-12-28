@@ -29,6 +29,21 @@
   }
 }
 
+/* The browser adds "translated-rtl" when it translates the page to Hebrew: show our own Hebrew, right to left. */
+.in-hebrew,
+html.translated-rtl .in-english {
+  display: none;
+}
+html.translated-rtl .in-hebrew {
+  display: inline;
+}
+html.translated-rtl body {
+  direction: rtl;
+}
+html.translated-rtl .mirror {
+  transform: scaleX(-1);
+}
+
 @utility wrap {
   width: 100%;
   max-width: 80rem;
