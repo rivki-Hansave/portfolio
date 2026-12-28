@@ -20,24 +20,6 @@ export default function Home() {
         </div>
       }
     >
-      <section id="projects">
-        <div className={band}>
-          <h2 className={heading}>Projects</h2>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2">
-            {projects.filter((p) => !p.atWork).map((project) => (
-              <li key={project.slug} className="flex">
-                <Link href={`/projects/${project.slug}`} className="group block w-full rounded-2xl bg-white p-6 shadow-[0_10px_40px_-18px_rgb(47_52_160/0.35)] transition-shadow hover:shadow-[0_16px_50px_-16px_rgb(47_52_160/0.5)] sm:p-8">
-                  <h3 className="text-xl font-semibold underline-offset-4 group-hover:text-blue group-hover:underline">{project.name}</h3>
-                  <p className="mt-1 text-soft">{project.context}</p>
-                  <p className="mt-4">{project.summary}</p>
-                  <p className="mt-4 text-soft">{project.stack.join(", ")}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <section id="experience">
         <div className={band}>
           <h2 className={heading}>Experience</h2>
@@ -67,6 +49,24 @@ export default function Home() {
               );
             })}
           </ol>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div className={band}>
+          <h2 className={heading}>Projects</h2>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+            {projects.filter((p) => !p.atWork).map((project) => (
+              <li key={project.slug} className="flex">
+                <Link href={`/projects/${project.slug}`} className="group block w-full rounded-2xl bg-white p-6 shadow-[0_10px_40px_-18px_rgb(47_52_160/0.35)] transition-shadow hover:shadow-[0_16px_50px_-16px_rgb(47_52_160/0.5)] sm:p-8">
+                  <h3 className="text-xl font-semibold underline-offset-4 group-hover:text-blue group-hover:underline">{project.name}</h3>
+                  <p className="mt-1 text-soft">{project.context}</p>
+                  <p className="mt-4">{project.summary}</p>
+                  <p className="mt-4 text-soft">{project.stack.join(", ")}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
