@@ -15,17 +15,7 @@ export default function Home() {
           <h1 className="text-5xl leading-[1.05] font-semibold sm:text-6xl lg:text-7xl">
             Software developer
           </h1>
-          <div>
-            <p className="max-w-lg text-lg">{profile.intro}</p>
-            <a
-              className="button mt-6 border-teal bg-teal text-white"
-              href={profile.cv}
-              target="_blank"
-              rel="noopener"
-            >
-              Open my CV
-            </a>
-          </div>
+          <p className="max-w-lg text-lg">{profile.intro}</p>
         </div>
       }
     >
