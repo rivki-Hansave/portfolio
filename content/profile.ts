@@ -3,6 +3,7 @@
 export const profile = {
   name: "Rivka Hansave",
   role: "Software developer",
+  intro: "I build web systems from the database to the screen, mainly with C#, ASP.NET Core and SQL Server.",
   email: "RivkiHansave@gmail.com",
   cv: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/Rivka_Hansave_CV.pdf`,
 };

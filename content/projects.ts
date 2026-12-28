@@ -1,3 +1,6 @@
+import type { StaticImageData } from "next/image";
+import atomoCourses from "@/images/atomo-courses.webp";
+
 export type Layer = { label: string; fill: string; side: string; ink: string };
 
 export type Project = {
@@ -6,35 +9,56 @@ export type Project = {
   context: string;
   summary: string;
   ground: string;
-  layers: Layer[];
+  layers: Layer[]; // drawn as the picture until there is a screenshot
+  screenshots?: { src: StaticImageData; alt: string; caption: string }[]; // the first one is the tile
   built: { title: string; text: string }[];
   stack: string[];
   links?: { label: string; href: string }[]; // add GitHub or demo links here
 };
 
-const blue = { fill: "#4a63f0", side: "#2743e3", ink: "#ffffff" };
-const red = { fill: "#ff7a5c", side: "#c93a1e", ink: "#ffffff" };
-const white = { fill: "#ffffff", side: "#e9e4d6", ink: "#17141f" };
-const dark = { fill: "#3a3548", side: "#17141f", ink: "#ffffff" };
-
-export const siteLayers: Layer[] = [
-  { label: "Interface", ...white },
-  { label: "API", ...red },
-  { label: "Database", ...blue },
-];
+const white = { fill: "#ffffff", side: "#e4e6ee", ink: "#14163a" };
+const mist = { fill: "#c3c9da", side: "#a4adc5", ink: "#14163a" };
+const slate = { fill: "#7d88a9", side: "#5d6889", ink: "#ffffff" };
+const navy = { fill: "#30356a", side: "#14163a", ink: "#ffffff" };
 
 export const projects: Project[] = [
+  {
+    slug: "atomo",
+    name: "Atomo",
+    context: "Soft Techpro, back-end developer",
+    summary: "An online learning platform with courses, users and interactive lessons. I worked on part of its back end.",
+    ground: "#d3d9e6",
+    layers: [
+      { label: "Node.js API", ...white },
+      { label: "MongoDB", ...navy },
+    ],
+    screenshots: [
+      {
+        src: atomoCourses,
+        alt: "The course catalogue on the Atomo website, in Hebrew",
+        caption: "The course catalogue on Atomo's public website. My part was in the back end, not in this page's design.",
+      },
+    ],
+    built: [
+      { title: "REST APIs", text: "Developed APIs for managing courses, users and interactive learning content." },
+      { title: "Authorization", text: "Built the rules for what each user is allowed to reach." },
+      { title: "Analytics", text: "Organized learning progress and usage data." },
+      { title: "Testing", text: "Tested the APIs with Postman, then located and fixed bugs." },
+    ],
+    stack: ["Node.js", "MongoDB", "REST", "Postman"],
+    links: [{ label: "Visit atomo.co.il", href: "https://atomo.co.il/" }],
+  },
   {
     slug: "gym-queue",
     name: "Gym queue management",
     context: "Full-stack project",
     summary:
       "A client-server system for a gym: scheduling, queue handling, and different permissions for each role.",
-    ground: "#ffb3a1",
+    ground: "#dfe2ea",
     layers: [
       { label: "React", ...white },
-      { label: "ASP.NET Core", ...blue },
-      { label: "SQL Server", ...dark },
+      { label: "ASP.NET Core", ...slate },
+      { label: "SQL Server", ...navy },
     ],
     built: [
       { title: "The whole system", text: "Designed and built both sides, from the React interface to the database." },
@@ -50,12 +74,12 @@ export const projects: Project[] = [
     context: "StartupAI, sole developer",
     summary:
       "A chat app whose language model runs on the user's own device, so conversations never go through a network.",
-    ground: "#b9c4ff",
+    ground: "#1d2050",
     layers: [
       { label: "Flutter", ...white },
-      { label: "Safety layer", ...red },
-      { label: "Local LLM", ...dark },
-      { label: "SQLCipher", ...blue },
+      { label: "Safety layer", ...mist },
+      { label: "Local LLM", ...slate },
+      { label: "SQLCipher", ...white },
     ],
     built: [
       { title: "A local model", text: "Integrated a quantized model through llama.cpp, behind an engine that can be swapped." },
@@ -71,10 +95,10 @@ export const projects: Project[] = [
     context: "Back-end developer, short-term projects",
     summary:
       "New back-end features for a software company's existing course system, across old and new .NET.",
-    ground: "#40d9cf",
+    ground: "#e8dedf",
     layers: [
-      { label: "Legacy MVC", ...dark },
-      { label: ".NET Core API", ...red },
+      { label: "Legacy MVC", ...navy },
+      { label: ".NET Core API", ...mist },
     ],
     built: [
       { title: "Work in legacy code", text: "Learned an existing MVC system quickly and extended it." },

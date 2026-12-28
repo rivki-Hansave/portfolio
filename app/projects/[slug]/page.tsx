@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Slabs } from "@/components/Slabs";
+import { Picture } from "@/components/Picture";
+import { Shell } from "@/components/Shell";
 import { findProject, projects } from "@/content/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -21,46 +23,58 @@ export default async function ProjectPage({ params }: Props) {
   const project = findProject((await params).slug);
   if (!project) notFound();
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const [cover, ...more] = project.screenshots ?? [];
 
   return (
-    <article>
-      <header style={{ backgroundColor: project.ground }}>
-        <div className="wrap grid items-center gap-8 py-12 md:grid-cols-[1.1fr_1fr] md:py-16">
-          <div>
-            <p>{project.context}</p>
-            <h1 className="mt-2 text-[2.6rem] leading-[1.05] font-bold text-balance sm:text-5xl">{project.name}</h1>
-            <p className="mt-6 max-w-lg text-lg">{project.summary}</p>
-            {project.links && (
-              <div className="mt-8 flex flex-wrap gap-4">
-                {project.links.map((link) => (
-                  <a key={link.href} className="button hover:bg-white" href={link.href}>{link.label}</a>
-                ))}
-              </div>
-            )}
-          </div>
-          <Slabs layers={project.layers} className="mx-auto w-full max-w-sm" />
-        </div>
-      </header>
-
-      <div className="wrap py-16 sm:py-24">
-        <h2 className="text-4xl font-bold">What I built</h2>
-        <ul className="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2">
-          {project.built.map((item) => (
-            <li key={item.title}>
-              <h3 className="text-2xl font-bold">{item.title}</h3>
-              <p className="mt-2 max-w-md">{item.text}</p>
-            </li>
+    <Shell
+      panel={
+        <>
+          <h1 className="text-4xl leading-tight font-semibold">{project.name}</h1>
+          <p className="mt-2 text-soft">{project.context}</p>
+          <p className="mt-5 max-w-md">{project.summary}</p>
+          {project.links?.map((link) => (
+            <a key={link.href} className="button mt-7 mr-3" href={link.href} target="_blank" rel="noopener">
+              {link.label}
+            </a>
           ))}
-        </ul>
-        <h2 className="mt-16 text-3xl font-bold">Built with</h2>
-        <p className="mt-3 text-xl">{project.stack.join(", ")}</p>
-        <p className="mt-16 border-t-2 border-ink pt-6 text-xl">
-          Next project:{" "}
-          <Link className="font-bold underline underline-offset-4 hover:text-cobalt" href={`/projects/${next.slug}`}>
-            {next.name}
-          </Link>
-        </p>
-      </div>
-    </article>
+        </>
+      }
+    >
+      <figure>
+        <div
+          style={{ backgroundColor: project.ground }}
+          className="flex min-h-72 items-center justify-center p-[7%] sm:min-h-96"
+        >
+          <Picture project={project} priority />
+        </div>
+        {cover && <figcaption className="mt-3 text-sm text-soft">{cover.caption}</figcaption>}
+      </figure>
+
+      <h2 className="mt-16 text-3xl font-semibold">What I built</h2>
+      <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        {project.built.map((item) => (
+          <li key={item.title}>
+            <h3 className="text-xl font-semibold">{item.title}</h3>
+            <p className="mt-1">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+
+      {more.map((shot) => (
+        <figure key={shot.caption} className="mt-16">
+          <Image src={shot.src} alt={shot.alt} className="w-full border border-panel" />
+          <figcaption className="mt-3 text-sm text-soft">{shot.caption}</figcaption>
+        </figure>
+      ))}
+
+      <h2 className="mt-16 text-2xl font-semibold">Built with</h2>
+      <p className="mt-2 text-lg">{project.stack.join(", ")}</p>
+      <p className="mt-16">
+        Next project:{" "}
+        <Link className="font-semibold underline underline-offset-4" href={`/projects/${next.slug}`}>
+          {next.name}
+        </Link>
+      </p>
+    </Shell>
   );
 }

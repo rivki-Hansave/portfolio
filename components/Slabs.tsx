@@ -20,7 +20,7 @@ export function Slabs({ layers, className }: { layers: Layer[]; className?: stri
     >
       <polygon
         points={`${CX},${height - 2 * H - 4} ${CX + W + 24},${height - H - 4} ${CX},${height - 4} ${CX - W - 24},${height - H - 4}`}
-        fill="#17141f"
+        fill="#14163a"
         opacity="0.16"
       />
       {slabs.map(({ label, fill, side, ink, y }) => {
@@ -34,7 +34,7 @@ export function Slabs({ layers, className }: { layers: Layer[]; className?: stri
             <polygon points={`${CX + W},${mid} ${CX},${front} ${CX},${front + T} ${CX + W},${mid + T}`} fill={side} />
             <polygon
               points={`${CX + W},${mid} ${CX},${front} ${CX},${front + T} ${CX + W},${mid + T}`}
-              fill="#17141f"
+              fill="#14163a"
               opacity="0.22"
             />
             <text
@@ -55,14 +55,14 @@ export function Slabs({ layers, className }: { layers: Layer[]; className?: stri
 
 /** A small page layout lying flat on the top slab. */
 function Screen({ y, dark }: { y: number; dark: boolean }) {
-  const line = dark ? "#ffffff" : "#17141f";
+  const line = dark ? "#ffffff" : "#14163a";
   return (
     <g transform={`matrix(${W / 100} ${H / 100} ${-W / 100} ${H / 100} ${CX} ${y})`}>
       <rect x="10" y="10" width="80" height="9" rx="2" fill={line} />
-      <rect x="10" y="27" width="36" height="30" rx="2" fill="#40d9cf" />
+      <rect x="10" y="27" width="36" height="30" rx="2" fill="#7d88a9" />
       <rect x="54" y="29" width="36" height="5" rx="2" fill={line} />
       <rect x="54" y="39" width="28" height="5" rx="2" fill={line} opacity="0.5" />
-      <rect x="54" y="49" width="18" height="8" rx="2" fill="#e2452f" />
+      <rect x="54" y="49" width="18" height="8" rx="2" fill="#30356a" />
       <rect x="10" y="66" width="22" height="24" rx="2" fill={line} opacity="0.2" />
       <rect x="39" y="66" width="22" height="24" rx="2" fill={line} opacity="0.2" />
       <rect x="68" y="66" width="22" height="24" rx="2" fill={line} opacity="0.2" />
