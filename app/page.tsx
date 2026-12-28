@@ -29,9 +29,9 @@ export default function Home() {
         </div>
       }
     >
-      <section id="work">
-        <h2 className="sr-only">Work</h2>
-        <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2">
+      <section id="projects">
+        <h2 className={heading}>Projects</h2>
+        <ul className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2">
           {projects.map((project, i) => (
             <li key={project.slug}>
               <Link href={`/projects/${project.slug}`} className="group block">

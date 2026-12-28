@@ -2,7 +2,7 @@ import Link from "next/link";
 import { profile } from "@/content/profile";
 
 const nav = [
-  { label: "Work", href: "/#work" },
+  { label: "Projects", href: "/#projects" },
   { label: "Experience", href: "/#experience" },
   { label: "Skills", href: "/#skills" },
   { label: "Contact", href: "/#contact" },
