@@ -6,6 +6,7 @@ export type Layer = { label: string; fill: string; side: string; ink: string };
 export type Project = {
   slug: string;
   name: string;
+  atWork?: boolean; // built in a job: shown under Experience, not under Projects
   context: string;
   summary: string;
   ground: string;
@@ -25,6 +26,7 @@ export const projects: Project[] = [
   {
     slug: "atomo",
     name: "Atomo",
+    atWork: true,
     context: "Soft Techpro, back-end developer",
     summary: "An online learning platform with courses, users and interactive lessons. I worked on part of its back end.",
     ground: "#cfdcf7",
@@ -71,6 +73,7 @@ export const projects: Project[] = [
   {
     slug: "on-device-chat",
     name: "On-device AI chat",
+    atWork: true,
     context: "StartupAI, sole developer",
     summary:
       "A chat app whose language model runs on the user's own device, so conversations never go through a network.",

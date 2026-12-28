@@ -12,6 +12,7 @@ export const jobs = [
   {
     title: "AI Engineer / Mobile Developer",
     company: "StartupAI",
+    slug: "on-device-chat", // the page with the details, in projects.ts
     years: "2026",
     points: [
       "Sole developer of a cross-platform chat app, from specification to implementation.",
@@ -22,6 +23,7 @@ export const jobs = [
   {
     title: "Software Developer",
     company: "Soft Techpro Ltd",
+    slug: "atomo",
     years: "2025",
     points: [
       "Developed REST APIs in Node.js for the Atomo digital learning platform.",

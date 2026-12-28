@@ -22,7 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProjectPage({ params }: Props) {
   const project = findProject((await params).slug);
   if (!project) notFound();
-  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const group = projects.filter((p) => p.atWork === project.atWork);
+  const next = group[(group.indexOf(project) + 1) % group.length];
   const [cover, ...more] = project.screenshots ?? [];
 
   return (
@@ -70,7 +71,7 @@ export default async function ProjectPage({ params }: Props) {
       <h2 className="mt-16 text-2xl font-semibold">Built with</h2>
       <p className="mt-2 text-lg">{project.stack.join(", ")}</p>
       <p className="mt-16">
-        Next project:{" "}
+        {project.atWork ? "More from my experience:" : "Next project:"}{" "}
         <Link className="font-semibold underline underline-offset-4" href={`/projects/${next.slug}`}>
           {next.name}
         </Link>
