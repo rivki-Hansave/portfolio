@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import type { Message } from "@/components/ChatPhone";
 import atomoAffiliates from "@/images/atomo-affiliates.webp";
 import atomoCourse from "@/images/atomo-course.webp";
 import atomoPlans from "@/images/atomo-plans.webp";
@@ -12,7 +13,7 @@ export type Project = {
   atWork?: boolean; // built in a job: shown under Experience, not under Projects
   context: string;
   summary: string;
-  scene?: "gym" | "chat" | "courses"; // a drawn screen, used until there are screenshots
+  chat?: Message[]; // an example conversation, shown in a phone
   screenshots?: Shot[];
   screenshotsNote?: string;
   built: { title: string; text: string }[];
@@ -52,7 +53,6 @@ export const projects: Project[] = [
     context: "Full-stack project",
     summary:
       "A client-server system for a gym: scheduling, queue handling, and different permissions for each role.",
-    scene: "gym",
     built: [
       { title: "The whole system", text: "Designed and built both sides, from the React interface to the database." },
       { title: "The back end", text: "Developed the C# and ASP.NET Core server on top of SQL Server." },
@@ -68,12 +68,18 @@ export const projects: Project[] = [
     context: "StartupAI, sole developer",
     summary:
       "A chat app whose language model runs on the user's own device, so conversations never go through a network.",
-    scene: "chat",
+    chat: [
+      { from: "user", text: "I have an exam tomorrow and I feel stressed." },
+      { from: "app", text: "That sounds hard. What worries you most about it?" },
+      { from: "user", text: "That I will forget everything." },
+      { from: "app", text: "Try writing down the three main topics, and explain each one out loud. Then take a short break." },
+      { from: "user", text: "Good idea, thank you." },
+    ],
     built: [
       { title: "A local model", text: "Integrated a quantized model through llama.cpp, behind an engine that can be swapped." },
       { title: "A safety layer", text: "Fixed rules validate and filter every model response." },
-      { title: "Encrypted storage", text: "Chats are kept in an encrypted SQLite database, protected by a PIN." },
-      { title: "Four platforms", text: "One codebase for Android, Windows, macOS and Linux, with right-to-left support." },
+      { title: "Encrypted storage", text: "Chats are kept in an encrypted SQLite database on the device." },
+      { title: "Four platforms", text: "One codebase for Android, Windows, macOS and Linux, in Hebrew and English." },
     ],
     stack: ["Flutter", "Dart", "Riverpod", "llama.cpp", "SQLite", "SQLCipher"],
   },
@@ -83,7 +89,6 @@ export const projects: Project[] = [
     context: "Back-end developer, short-term projects",
     summary:
       "New back-end features for a software company's existing course system, across old and new .NET.",
-    scene: "courses",
     built: [
       { title: "Work in legacy code", text: "Learned an existing MVC system quickly and extended it." },
       { title: "New services", text: "Implemented new services in .NET Core Web API." },

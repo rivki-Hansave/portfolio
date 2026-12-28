@@ -8,7 +8,7 @@ const nav = [
   { label: "Contact", href: "/#contact" },
 ];
 
-/** The page frame: name and menu on top, a grey band that opens the page, then the content. */
+/** The page frame: name and menu on top, a navy band that opens the page, then the content. */
 export function Shell({ intro, children }: { intro: React.ReactNode; children: React.ReactNode }) {
   return (
     <>
@@ -21,7 +21,7 @@ export function Shell({ intro, children }: { intro: React.ReactNode; children: R
             <ul className="flex flex-wrap gap-x-6 text-[0.95rem] sm:gap-x-10">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="block py-2.5 underline-offset-8 hover:underline">
+                  <Link href={item.href} className="block py-2.5 underline-offset-8 hover:text-blue hover:underline">
                     {item.label}
                   </Link>
                 </li>
@@ -31,8 +31,8 @@ export function Shell({ intro, children }: { intro: React.ReactNode; children: R
         </div>
       </header>
       <main id="main">
-        <div className="bg-panel">
-          <div className="wrap py-14 sm:py-20">{intro}</div>
+        <div className="bg-ink text-white">
+          <div className="wrap py-12 sm:py-16">{intro}</div>
         </div>
         <div className="wrap py-14 sm:py-20">{children}</div>
       </main>

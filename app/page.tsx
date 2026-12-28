@@ -4,18 +4,18 @@ import { Shell } from "@/components/Shell";
 import { education, jobs, profile, skills } from "@/content/profile";
 import { findProject, projects } from "@/content/projects";
 
-const heading = "text-3xl font-semibold sm:text-4xl";
-const section = "pt-24";
+const heading = "text-2xl font-semibold sm:text-3xl";
+const section = "pt-20";
 
 export default function Home() {
   return (
     <Shell
       intro={
-        <div className="grid items-end gap-6 md:grid-cols-2 md:gap-12">
-          <h1 className="text-5xl leading-[1.05] font-semibold sm:text-6xl lg:text-7xl">
-            Software developer
-          </h1>
-          <p className="max-w-lg text-lg">{profile.intro}</p>
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
+          <h1 className="text-4xl leading-[1.15] font-semibold text-balance sm:text-5xl">{profile.headline}</h1>
+          <div className="space-y-4 text-white/85 lg:pt-1.5">
+            {profile.about.map((text) => <p key={text}>{text}</p>)}
+          </div>
         </div>
       }
     >
@@ -23,11 +23,12 @@ export default function Home() {
         <h2 className={heading}>Projects</h2>
         <ul className="mt-8 grid gap-x-5 gap-y-12 sm:grid-cols-2">
           {projects.filter((p) => !p.atWork).map((project) => (
-            <li key={project.slug}>
+            <li key={project.slug} className="border-t-[3px] border-blue pt-6">
               <Link href={`/projects/${project.slug}`} className="group block">
-                <Picture project={project} />
-                <h3 className="mt-5 text-xl font-semibold">{project.name}</h3>
-                <p className="text-soft">{project.context}{project.scene && " (illustration)"}</p>
+                <h3 className="text-xl font-semibold underline-offset-4 group-hover:text-blue group-hover:underline">{project.name}</h3>
+                <p className="mt-1 text-soft">{project.context}</p>
+                <p className="mt-4">{project.summary}</p>
+                <p className="mt-4 text-soft">{project.stack.join(", ")}</p>
               </Link>
             </li>
           ))}
@@ -43,8 +44,8 @@ export default function Home() {
               <li key={job.company} className="grid items-center gap-x-12 gap-y-6 md:grid-cols-2">
                 {built && <Picture project={built} />}
                 <div>
-                  <p className="text-soft">{job.years}</p>
-                  <h3 className="mt-1 text-2xl leading-tight font-semibold">{job.title}</h3>
+                  <p className="font-semibold text-blue">{job.years}</p>
+                  <h3 className="mt-1 text-xl leading-tight font-semibold">{job.title}</h3>
                   <p className="mt-1 text-soft">{job.company}</p>
                   <ul className="mt-4 list-disc space-y-1.5 pl-5">
                     {job.points.map((point) => <li key={point}>{point}</li>)}
@@ -52,7 +53,7 @@ export default function Home() {
                   {built && (
                     <Link
                       href={`/projects/${built.slug}`}
-                      className="mt-5 inline-block font-semibold underline underline-offset-4 hover:no-underline"
+                      className="mt-5 inline-block font-semibold text-blue underline underline-offset-4 hover:no-underline"
                     >
                       See what I built: {built.name}
                     </Link>
@@ -66,7 +67,7 @@ export default function Home() {
         <ul className="mt-8 space-y-8">
           {education.map((item) => (
             <li key={item.title} className="grid gap-2 sm:grid-cols-[7rem_1fr]">
-              <p className="text-soft">{item.years}</p>
+              <p className="font-semibold text-blue">{item.years}</p>
               <div>
                 <h3 className="text-lg font-semibold">{item.title}</h3>
                 <p className="text-soft">{item.place}</p>
@@ -81,7 +82,7 @@ export default function Home() {
         <dl className="mt-6">
           {skills.map((skill) => (
             <div key={skill.area} className="grid gap-1 border-t border-panel py-4 sm:grid-cols-[10rem_1fr]">
-              <dt className="font-semibold">{skill.area}</dt>
+              <dt className="font-semibold text-blue">{skill.area}</dt>
               <dd>{skill.items}</dd>
             </div>
           ))}

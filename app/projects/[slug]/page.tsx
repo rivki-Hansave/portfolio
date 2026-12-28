@@ -29,25 +29,31 @@ export default async function ProjectPage({ params }: Props) {
     <Shell
       intro={
         <>
-          <h1 className="text-4xl leading-tight font-semibold sm:text-6xl">{project.name}</h1>
-          <p className="mt-2 text-soft">{project.context}</p>
-          <p className="mt-5 max-w-xl text-lg">{project.summary}</p>
+          <h1 className="text-4xl leading-tight font-semibold sm:text-5xl">{project.name}</h1>
+          <p className="mt-2 text-white/75">{project.context}</p>
+          <p className="mt-5 max-w-xl">{project.summary}</p>
           {project.links?.map((link) => (
-            <a key={link.href} className="button mt-7 mr-3 border-ink hover:bg-ink hover:text-white" href={link.href} target="_blank" rel="noopener">
+            <a key={link.href} className="button mt-7 mr-3 hover:bg-white hover:text-ink" href={link.href} target="_blank" rel="noopener">
               {link.label}
             </a>
           ))}
         </>
       }
     >
-      <Picture project={project} wide />
-      {project.scene && <p className="mt-3 text-sm text-soft">Illustration, not a screenshot.</p>}
+      {project.chat && (
+        <figure className="mb-16">
+          <Picture project={project} />
+          <figcaption className="mt-4 text-center text-sm text-soft">
+            An example conversation, drawn in the app&apos;s design.
+          </figcaption>
+        </figure>
+      )}
 
-      <h2 className="mt-16 text-3xl font-semibold">What I built</h2>
+      <h2 className="text-2xl font-semibold sm:text-3xl">What I built</h2>
       <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
         {project.built.map((item) => (
-          <li key={item.title}>
-            <h3 className="text-xl font-semibold">{item.title}</h3>
+          <li key={item.title} className="border-t-2 border-blue pt-4">
+            <h3 className="text-lg font-semibold">{item.title}</h3>
             <p className="mt-1">{item.text}</p>
           </li>
         ))}
@@ -55,7 +61,7 @@ export default async function ProjectPage({ params }: Props) {
 
       {project.screenshots && (
         <>
-          <h2 className="mt-16 text-3xl font-semibold">The platform</h2>
+          <h2 className="mt-16 text-2xl font-semibold sm:text-3xl">The platform</h2>
           <p className="mt-2 text-soft">{project.screenshotsNote}</p>
           <ul className="mt-8 grid gap-5 sm:grid-cols-2">
             {project.screenshots.map((shot) => (
@@ -68,10 +74,10 @@ export default async function ProjectPage({ params }: Props) {
       )}
 
       <h2 className="mt-16 text-2xl font-semibold">Built with</h2>
-      <p className="mt-2 text-lg">{project.stack.join(", ")}</p>
+      <p className="mt-2">{project.stack.join(", ")}</p>
       <p className="mt-16">
         {project.atWork ? "More from my experience:" : "Next project:"}{" "}
-        <Link className="font-semibold underline underline-offset-4" href={`/projects/${next.slug}`}>
+        <Link className="font-semibold text-blue underline underline-offset-4" href={`/projects/${next.slug}`}>
           {next.name}
         </Link>
       </p>

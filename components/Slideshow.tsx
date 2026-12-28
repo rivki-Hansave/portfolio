@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { Shot } from "@/content/projects";
 
-/** Screenshots that change quickly, edge to edge. Hovering or pressing stops them; so does "reduce motion". */
+/** Screenshots that change slowly, edge to edge. Hovering or pressing stops them; so does "reduce motion". */
 export function Slideshow({ shots }: { shots: Shot[] }) {
   const [current, setCurrent] = useState(0);
   const [stopped, setStopped] = useState(false);
@@ -15,7 +15,7 @@ export function Slideshow({ shots }: { shots: Shot[] }) {
     const timer = setInterval(() => {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       setCurrent((i) => (i + 1) % shots.length);
-    }, 1800);
+    }, 5000);
     return () => clearInterval(timer);
   }, [stopped, hovered, shots.length]);
 
@@ -27,7 +27,7 @@ export function Slideshow({ shots }: { shots: Shot[] }) {
       onClick={() => setStopped(!stopped)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="absolute inset-0 cursor-pointer -outline-offset-4!"
+      className="relative block aspect-[1280/660] w-full cursor-pointer overflow-hidden border border-panel"
     >
       {shots.map((shot, i) => (
         <Image
@@ -35,7 +35,7 @@ export function Slideshow({ shots }: { shots: Shot[] }) {
           src={shot.src}
           alt={shot.alt}
           loading="eager"
-          className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${
+          className={`absolute inset-0 size-full object-cover transition-opacity duration-1000 ${
             i === current ? "opacity-100" : "opacity-0"
           }`}
         />

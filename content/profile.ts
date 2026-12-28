@@ -3,7 +3,11 @@
 export const profile = {
   name: "Rivka Hansave",
   role: "Software developer",
-  intro: "I build web systems from the database to the screen, mainly with C#, ASP.NET Core and SQL Server.",
+  headline: "I build web systems from the database to the screen.",
+  about: [
+    "I'm Rivka Hansave, a software developer. I work mainly with C#, ASP.NET Core and SQL Server, with React and Angular on the front end.",
+    "In 2026 I was the sole developer of an AI chat app that runs on the user's own device. Before that I developed back-end features for Atomo, an online learning platform.",
+  ],
   email: "RivkiHansave@gmail.com",
   cv: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/Rivka_Hansave_CV.pdf`,
 };
