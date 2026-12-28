@@ -4,6 +4,7 @@
   --color-ink: #131038;
   --color-blue: #2f34a0;
   --color-soft: #5c5a75;
+  --color-tint: #eceef9;
   --color-panel: #e6e6ea;
   --font-sans: var(--font-poppins), system-ui, sans-serif;
 }
@@ -11,7 +12,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
   }
   body {
     background: #fff;

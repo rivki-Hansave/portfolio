@@ -8,8 +8,14 @@ const nav = [
   { label: "Contact", href: "/#contact" },
 ];
 
+type Props = {
+  intro: React.ReactNode;
+  bands?: boolean; // the children are full-width bands that set their own margins
+  children: React.ReactNode;
+};
+
 /** The page frame: name and menu on top, a navy band that opens the page, then the content. */
-export function Shell({ intro, children }: { intro: React.ReactNode; children: React.ReactNode }) {
+export function Shell({ intro, bands, children }: Props) {
   return (
     <>
       <header className="z-10 bg-white sm:sticky sm:top-0">
@@ -34,7 +40,7 @@ export function Shell({ intro, children }: { intro: React.ReactNode; children: R
         <div className="bg-ink text-white">
           <div className="wrap py-12 sm:py-16">{intro}</div>
         </div>
-        <div className="wrap py-14 sm:py-20">{children}</div>
+        {bands ? children : <div className="wrap py-14 sm:py-20">{children}</div>}
       </main>
       <footer className="wrap py-8 text-sm text-soft">Built with Next.js, TypeScript and Tailwind CSS.</footer>
     </>
