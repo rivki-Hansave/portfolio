@@ -2,48 +2,32 @@ import Link from "next/link";
 import { Picture } from "@/components/Picture";
 import { Shell } from "@/components/Shell";
 import { education, jobs, profile, skills } from "@/content/profile";
-import { findProject, projects } from "@/content/projects";
+import { findProject, projects, type Project } from "@/content/projects";
 
-const heading = "text-4xl sm:text-6xl";
-const section = "pt-28 sm:pt-40";
+const heading = "text-3xl font-semibold";
+const section = "pt-24";
 
 export default function Home() {
   return (
     <Shell
       intro={
-        <>
-          <h1 className="text-[clamp(3.25rem,11vw,9.5rem)] leading-[0.95]">Software developer</h1>
-          <p className="mt-10 max-w-xl text-xl text-white/85 sm:mt-14 sm:text-2xl">{profile.intro}</p>
-        </>
-      }
-      outro={
-        <section id="contact" className="on-green bg-green text-white">
-          <div className="wrap py-24 sm:py-32">
-            <h2 className={heading}>Hiring a developer? Write to me.</h2>
-            <p className="mt-6 max-w-xl text-xl text-white/85">
-              Tell me about the role or the project, and I will get back to you by email.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <a className="button bg-gold text-green hover:bg-white" href={`mailto:${profile.email}`}>
-                {profile.email}
-              </a>
-              <a className="button" href={profile.cv} target="_blank" rel="noopener">
-                Open my CV
-              </a>
-            </div>
-          </div>
-        </section>
+        <div className="grid items-end gap-6 md:grid-cols-2 md:gap-12">
+          <h1 className="text-5xl leading-[1.05] font-semibold sm:text-6xl lg:text-7xl">
+            Software developer
+          </h1>
+          <p className="max-w-lg text-lg">{profile.intro}</p>
+        </div>
       }
     >
       <section id="projects">
         <h2 className={heading}>Projects</h2>
-        <ul className="mt-12 grid gap-x-10 gap-y-14 sm:grid-cols-2">
+        <ul className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2">
           {projects.filter((p) => !p.atWork).map((project) => (
             <li key={project.slug}>
               <Link href={`/projects/${project.slug}`} className="group block">
-                <Picture project={project} />
-                <h3 className="mt-6 text-3xl group-hover:text-brass">{project.name}</h3>
-                <p className="mt-1 text-soft">{project.context}</p>
+                <Tile project={project} />
+                <h3 className="mt-4 text-xl font-semibold underline-offset-4 group-hover:underline">{project.name}</h3>
+                <p className="text-soft">{project.context}</p>
               </Link>
             </li>
           ))}
@@ -52,23 +36,23 @@ export default function Home() {
 
       <section id="experience" className={section}>
         <h2 className={heading}>Experience</h2>
-        <ol className="mt-12 space-y-20 sm:space-y-28">
+        <ol className="mt-8 space-y-16">
           {jobs.map((job) => {
             const built = findProject(job.slug);
             return (
-              <li key={job.company} className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-[7fr_6fr]">
-                {built && <Picture project={built} />}
+              <li key={job.company} className="grid items-center gap-x-12 gap-y-6 md:grid-cols-2">
+                {built && <Tile project={built} />}
                 <div>
-                  <p className="text-xl text-brass">{job.years}</p>
-                  <h3 className="mt-2 text-3xl leading-tight sm:text-4xl">{job.title}</h3>
+                  <p className="text-2xl font-semibold text-teal">{job.years}</p>
+                  <h3 className="mt-1 text-2xl leading-tight font-semibold">{job.title}</h3>
                   <p className="mt-1 text-soft">{job.company}</p>
-                  <ul className="mt-6 list-disc space-y-2 pl-5 marker:text-brass">
+                  <ul className="mt-4 list-disc space-y-1.5 pl-5">
                     {job.points.map((point) => <li key={point}>{point}</li>)}
                   </ul>
                   {built && (
                     <Link
                       href={`/projects/${built.slug}`}
-                      className="textlink mt-8 inline-block"
+                      className="mt-5 inline-block font-semibold text-teal underline underline-offset-4 hover:no-underline"
                     >
                       See what I built: {built.name}
                     </Link>
@@ -78,13 +62,13 @@ export default function Home() {
             );
           })}
         </ol>
-        <h2 className={`${heading} mt-28 sm:mt-40`}>Education</h2>
-        <ul className="mt-12">
+        <h2 className={`${heading} mt-20`}>Education</h2>
+        <ul className="mt-8 space-y-8">
           {education.map((item) => (
-            <li key={item.title} className="grid gap-2 border-t border-line py-7 sm:grid-cols-[14rem_1fr]">
-              <p className="text-brass">{item.years}</p>
+            <li key={item.title} className="grid gap-2 sm:grid-cols-[7rem_1fr]">
+              <p className="font-medium text-teal">{item.years}</p>
               <div>
-                <h3 className="text-2xl">{item.title}</h3>
+                <h3 className="text-lg font-semibold">{item.title}</h3>
                 <p className="text-soft">{item.place}</p>
               </div>
             </li>
@@ -94,15 +78,48 @@ export default function Home() {
 
       <section id="skills" className={section}>
         <h2 className={heading}>Skills</h2>
-        <dl className="mt-12">
+        <dl className="mt-6">
           {skills.map((skill) => (
-            <div key={skill.area} className="grid gap-1 border-t border-line py-6 sm:grid-cols-[14rem_1fr]">
-              <dt className="font-display text-2xl leading-tight">{skill.area}</dt>
+            <div key={skill.area} className="grid gap-1 border-t border-panel py-4 sm:grid-cols-[10rem_1fr]">
+              <dt className="font-semibold">{skill.area}</dt>
               <dd>{skill.items}</dd>
             </div>
           ))}
         </dl>
       </section>
+
+      <section id="contact" className={section}>
+        <div className="rounded-xl bg-ink px-6 py-12 text-white sm:px-12">
+          <h2 className={heading}>Hiring a developer? Write to me.</h2>
+          <p className="mt-3 max-w-xl text-white/80">
+            Tell me about the role or the project, and I will get back to you by email.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-4">
+            <a className="button bg-white text-ink hover:bg-panel hover:text-ink" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+            <a
+              className="button border-white hover:bg-white hover:text-ink"
+              href={profile.cv}
+              target="_blank"
+              rel="noopener"
+            >
+              Open my CV
+            </a>
+          </div>
+        </div>
+      </section>
     </Shell>
+  );
+}
+
+function Tile({ project }: { project: Project }) {
+  return (
+    <div
+      style={{ backgroundColor: project.ground }}
+      className="flex aspect-[6/5] items-center justify-center overflow-hidden rounded-xl p-[7%]"
+    >
+      <Picture project={project} />
+    </div>
   );
 }

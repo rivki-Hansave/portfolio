@@ -15,7 +15,7 @@ export type Project = {
   context: string;
   summary: string;
   ground: string;
-  layers: Layer[]; // drawn as the picture until there is a screenshot
+  layers: Layer[]; // the parts, drawn on the project page
   screenshots?: Shot[]; // shown one after the other
   screenshotsNote?: string;
   built: { title: string; text: string }[];
@@ -23,10 +23,10 @@ export type Project = {
   links?: { label: string; href: string }[]; // add GitHub or demo links here
 };
 
-const ivory = { fill: "#fbfaf6", side: "#dfe0d9", ink: "#10231f" };
-const brass = { fill: "#d3b47c", side: "#bd9b60", ink: "#10231f" };
-const sage = { fill: "#7f9c93", side: "#4d695f", ink: "#ffffff" };
-const green = { fill: "#2a5a51", side: "#12302b", ink: "#ffffff" };
+const white = { fill: "#ffffff", side: "#e4e6ee", ink: "#14163a" };
+const teal = { fill: "#35b5b0", side: "#0b7a7f", ink: "#ffffff" };
+const blue = { fill: "#6f8ff0", side: "#3f5fcb", ink: "#ffffff" };
+const navy = { fill: "#30356a", side: "#14163a", ink: "#ffffff" };
 
 export const projects: Project[] = [
   {
@@ -34,11 +34,13 @@ export const projects: Project[] = [
     name: "Atomo",
     atWork: true,
     context: "Soft Techpro, back-end developer",
-    summary: "An online learning platform with courses, users and interactive lessons. I worked on part of its back end.",
-    ground: "#1d2536",
+    summary: "An online learning platform with courses, users and interactive lessons. I developed back-end APIs for it, with authorization and analytics.",
+    ground: "#9fb1db",
     layers: [
-      { label: "Node.js API", ...ivory },
-      { label: "MongoDB", ...green },
+      { label: "REST APIs", ...white },
+      { label: "Authorization", ...teal },
+      { label: "Analytics", ...blue },
+      { label: "MongoDB", ...navy },
     ],
     screenshots: [
       { src: atomoCourse, name: "A course page", alt: "The page of one Atomo course, in Hebrew" },
@@ -48,13 +50,12 @@ export const projects: Project[] = [
     ],
     screenshotsNote: "Atomo's public website. My part was in the back end, not in the design of these pages.",
     built: [
-      { title: "REST APIs", text: "Developed APIs for managing courses, users and interactive learning content." },
+      { title: "REST APIs in Node.js", text: "Developed APIs for managing courses, users and interactive learning content." },
       { title: "Authorization", text: "Built the rules for what each user is allowed to reach." },
       { title: "Analytics", text: "Organized learning progress and usage data." },
       { title: "Testing", text: "Tested the APIs with Postman, then located and fixed bugs." },
     ],
     stack: ["Node.js", "MongoDB", "REST", "Postman"],
-    links: [{ label: "Visit atomo.co.il", href: "https://atomo.co.il/" }],
   },
   {
     slug: "gym-queue",
@@ -62,11 +63,11 @@ export const projects: Project[] = [
     context: "Full-stack project",
     summary:
       "A client-server system for a gym: scheduling, queue handling, and different permissions for each role.",
-    ground: "#12302b",
+    ground: "#86bfbd",
     layers: [
-      { label: "React", ...ivory },
-      { label: "ASP.NET Core", ...sage },
-      { label: "SQL Server", ...brass },
+      { label: "React", ...white },
+      { label: "ASP.NET Core", ...blue },
+      { label: "SQL Server", ...navy },
     ],
     built: [
       { title: "The whole system", text: "Designed and built both sides, from the React interface to the database." },
@@ -83,12 +84,12 @@ export const projects: Project[] = [
     context: "StartupAI, sole developer",
     summary:
       "A chat app whose language model runs on the user's own device, so conversations never go through a network.",
-    ground: "#1d2536",
+    ground: "#1d2050",
     layers: [
-      { label: "Flutter", ...ivory },
-      { label: "Safety layer", ...brass },
-      { label: "Local LLM", ...sage },
-      { label: "SQLCipher", ...ivory },
+      { label: "Flutter", ...white },
+      { label: "Safety layer", ...teal },
+      { label: "Local LLM", ...blue },
+      { label: "SQLCipher", ...white },
     ],
     built: [
       { title: "A local model", text: "Integrated a quantized model through llama.cpp, behind an engine that can be swapped." },
@@ -104,10 +105,10 @@ export const projects: Project[] = [
     context: "Back-end developer, short-term projects",
     summary:
       "New back-end features for a software company's existing course system, across old and new .NET.",
-    ground: "#3a1c25",
+    ground: "#d8a48f",
     layers: [
-      { label: "Legacy MVC", ...ivory },
-      { label: ".NET Core API", ...brass },
+      { label: "Legacy MVC", ...navy },
+      { label: ".NET Core API", ...teal },
     ],
     built: [
       { title: "Work in legacy code", text: "Learned an existing MVC system quickly and extended it." },

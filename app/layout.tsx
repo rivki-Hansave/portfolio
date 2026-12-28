@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Jost } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
-const bodoni = Bodoni_Moda({ subsets: ["latin"], variable: "--font-bodoni" });
-const jost = Jost({ subsets: ["latin"], variable: "--font-jost" });
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-poppins" });
 
 export const metadata: Metadata = {
   title: { default: `${profile.name}, ${profile.role.toLowerCase()}`, template: `%s | ${profile.name}` },
@@ -14,8 +13,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bodoni.variable} ${jost.variable}`} data-scroll-behavior="smooth">
-      <body className="font-sans text-lg leading-relaxed antialiased">
+    <html lang="en" className={poppins.variable} data-scroll-behavior="smooth">
+      <body className="font-sans leading-relaxed antialiased">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-white focus:p-3">
           Skip to content
         </a>
