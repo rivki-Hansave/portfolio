@@ -18,7 +18,7 @@ type Props = {
 export function Shell({ intro, bands, children }: Props) {
   return (
     <>
-      <header className="z-10 bg-white sm:sticky sm:top-0">
+      <header className="z-10 bg-tint sm:sticky sm:top-0">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-8 py-3 sm:py-5">
           <Link href="/" className="text-xl font-semibold">
             {profile.name}
@@ -37,12 +37,14 @@ export function Shell({ intro, bands, children }: Props) {
         </div>
       </header>
       <main id="main">
-        <div className="bg-ink text-white">
+        <div className="bg-linear-to-br from-ink from-40% to-[#2a2d80] text-white">
           <div className="wrap py-12 sm:py-16">{intro}</div>
         </div>
         {bands ? children : <div className="wrap py-14 sm:py-20">{children}</div>}
       </main>
-      <footer className="wrap py-8 text-sm text-soft">Built with Next.js, TypeScript and Tailwind CSS.</footer>
+      <footer className={bands ? "bg-ink text-white/75" : "text-soft"}>
+        <p className="wrap py-8 text-sm">Built with Next.js, TypeScript and Tailwind CSS.</p>
+      </footer>
     </>
   );
 }

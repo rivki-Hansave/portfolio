@@ -5,7 +5,7 @@ import { education, jobs, profile, skills } from "@/content/profile";
 import { findProject, projects } from "@/content/projects";
 
 const heading = "text-3xl font-semibold sm:text-[2.75rem] sm:leading-tight";
-const band = "wrap py-14 sm:py-20";
+const band = "wrap pt-16 sm:pt-24";
 
 export default function Home() {
   return (
@@ -20,13 +20,13 @@ export default function Home() {
         </div>
       }
     >
-      <section id="projects" className="bg-tint">
+      <section id="projects">
         <div className={band}>
           <h2 className={heading}>Projects</h2>
           <ul className="mt-8 grid gap-5 sm:grid-cols-2">
             {projects.filter((p) => !p.atWork).map((project) => (
               <li key={project.slug} className="flex">
-                <Link href={`/projects/${project.slug}`} className="group block w-full border-t-4 border-blue bg-white p-6 sm:p-8">
+                <Link href={`/projects/${project.slug}`} className="group block w-full rounded-2xl bg-white p-6 shadow-[0_10px_40px_-18px_rgb(47_52_160/0.35)] transition-shadow hover:shadow-[0_16px_50px_-16px_rgb(47_52_160/0.5)] sm:p-8">
                   <h3 className="text-xl font-semibold underline-offset-4 group-hover:text-blue group-hover:underline">{project.name}</h3>
                   <p className="mt-1 text-soft">{project.context}</p>
                   <p className="mt-4">{project.summary}</p>
@@ -41,27 +41,30 @@ export default function Home() {
       <section id="experience">
         <div className={band}>
           <h2 className={heading}>Experience</h2>
-          <ol className="mt-8 space-y-14">
+          <ol className="mt-10 border-l-2 border-blue/25">
             {jobs.map((job) => {
               const built = findProject(job.slug);
               return (
-                <li key={job.company} className="grid items-center gap-x-12 gap-y-6 md:grid-cols-2">
-                  {built && <Picture project={built} />}
-                  <div>
-                    <p className="font-semibold text-blue">{job.years}</p>
-                    <h3 className="mt-1 text-xl leading-tight font-semibold">{job.title}</h3>
-                    <p className="mt-1 text-soft">{job.company}</p>
-                    <ul className="mt-4 list-disc space-y-1.5 pl-5">
-                      {job.points.map((point) => <li key={point}>{point}</li>)}
-                    </ul>
-                    {built && (
-                      <Link
-                        href={`/projects/${built.slug}`}
-                        className="mt-5 inline-block font-semibold text-blue underline underline-offset-4 hover:no-underline"
-                      >
-                        See what I built: {built.name}
-                      </Link>
-                    )}
+                <li key={job.company} className="relative pb-16 pl-6 last:pb-0 sm:pl-12">
+                  <span aria-hidden="true" className="absolute top-2 -left-[9px] size-4 rounded-full bg-blue" />
+                  <p className="text-2xl font-semibold text-blue">{job.years}</p>
+                  <div className="mt-4 grid items-start gap-x-14 gap-y-8 md:grid-cols-2">
+                    <div>
+                      <h3 className="text-xl leading-tight font-semibold">{job.title}</h3>
+                      <p className="mt-1 text-soft">{job.company}</p>
+                      <ul className="mt-4 list-disc space-y-1.5 pl-5">
+                        {job.points.map((point) => <li key={point}>{point}</li>)}
+                      </ul>
+                      {built && (
+                        <Link
+                          href={`/projects/${built.slug}`}
+                          className="mt-5 inline-block font-semibold text-blue underline underline-offset-4 hover:no-underline"
+                        >
+                          See what I built: {built.name}
+                        </Link>
+                      )}
+                    </div>
+                    {built && <Picture project={built} />}
                   </div>
                 </li>
               );
@@ -70,7 +73,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="skills" className="bg-tint">
+      <section id="skills">
         <div className={`${band} grid gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20`}>
           <div>
           <h2 className={heading}>Education</h2>
@@ -100,8 +103,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="bg-ink text-white">
-        <div className={band}>
+      <section id="contact" className="mt-20 bg-ink text-white sm:mt-28">
+        <div className="wrap pt-16 pb-10 sm:pt-20">
           <h2 className={heading}>Hiring a developer? Write to me.</h2>
           <p className="mt-3 max-w-xl text-white/80">
             Tell me about the role or the project, and I will get back to you by email.
