@@ -1,26 +1,24 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ink: #14163a;
-  --color-soft: #555a7a;
-  --color-panel: #e2e5ee;
-  --color-deep: #0c4f58;
-  --color-teal: #0b7a7f;
+  --color-ink: #131038;
+  --color-soft: #5c5a75;
+  --color-panel: #e6e6ea;
   --font-sans: var(--font-poppins), system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
   }
   body {
     background: #fff;
     color: var(--color-ink);
   }
   :focus-visible {
-    outline: 3px solid var(--color-teal);
-    outline-offset: 3px;
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -31,22 +29,19 @@
 
 @utility wrap {
   width: 100%;
-  max-width: 74rem;
+  max-width: 80rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 3rem);
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
 }
 
 @utility button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.9rem;
-  padding-inline: 1.3rem;
-  border: 1.5px solid var(--color-ink);
-  border-radius: 0.6rem;
+  min-height: 3rem;
+  padding-inline: 1.6rem;
+  border: 1px solid #fff;
+  border-radius: 0.5rem;
   font-weight: 500;
-  &:hover {
-    background: var(--color-ink);
-    color: #fff;
-  }
+  transition: background-color 0.2s, color 0.2s;
 }

@@ -4,8 +4,6 @@ import atomoCourse from "@/images/atomo-course.webp";
 import atomoPlans from "@/images/atomo-plans.webp";
 import atomoStore from "@/images/atomo-store.webp";
 
-export type Layer = { label: string; fill: string; side: string; ink: string };
-
 export type Shot = { src: StaticImageData; name: string; alt: string };
 
 export type Project = {
@@ -14,19 +12,13 @@ export type Project = {
   atWork?: boolean; // built in a job: shown under Experience, not under Projects
   context: string;
   summary: string;
-  ground: string;
-  layers: Layer[]; // the parts, drawn on the project page
-  screenshots?: Shot[]; // shown one after the other
+  scene?: "gym" | "chat" | "courses"; // a drawn screen, used until there are screenshots
+  screenshots?: Shot[];
   screenshotsNote?: string;
   built: { title: string; text: string }[];
   stack: string[];
   links?: { label: string; href: string }[]; // add GitHub or demo links here
 };
-
-const white = { fill: "#ffffff", side: "#e4e6ee", ink: "#14163a" };
-const teal = { fill: "#35b5b0", side: "#0b7a7f", ink: "#ffffff" };
-const blue = { fill: "#6f8ff0", side: "#3f5fcb", ink: "#ffffff" };
-const navy = { fill: "#30356a", side: "#14163a", ink: "#ffffff" };
 
 export const projects: Project[] = [
   {
@@ -34,14 +26,7 @@ export const projects: Project[] = [
     name: "Atomo",
     atWork: true,
     context: "Soft Techpro, back-end developer",
-    summary: "An online learning platform with courses, users and interactive lessons. I developed back-end APIs for it, with authorization and analytics.",
-    ground: "#9fb1db",
-    layers: [
-      { label: "REST APIs", ...white },
-      { label: "Authorization", ...teal },
-      { label: "Analytics", ...blue },
-      { label: "MongoDB", ...navy },
-    ],
+    summary: "An online learning platform with courses, users and interactive lessons. I developed features of its back end in Node.js, TypeScript and MongoDB.",
     screenshots: [
       { src: atomoCourse, name: "A course page", alt: "The page of one Atomo course, in Hebrew" },
       { src: atomoPlans, name: "Subscription plans", alt: "Atomo's subscription plans, in Hebrew" },
@@ -50,12 +35,16 @@ export const projects: Project[] = [
     ],
     screenshotsNote: "Atomo's public website. My part was in the back end, not in the design of these pages.",
     built: [
-      { title: "REST APIs in Node.js", text: "Developed APIs for managing courses, users and interactive learning content." },
-      { title: "Authorization", text: "Built the rules for what each user is allowed to reach." },
-      { title: "Analytics", text: "Organized learning progress and usage data." },
-      { title: "Testing", text: "Tested the APIs with Postman, then located and fixed bugs." },
+      { title: "Course search", text: "Search with filters and pagination." },
+      { title: "Live lessons", text: "Scheduling with a date, lecturer and Zoom link, and registration for students." },
+      { title: "Subscriptions", text: "Create, update, extend and cancel a subscription." },
+      { title: "Scores and badges", text: "Points, badges and milestones that follow a student's progress." },
+      { title: "Access by role", text: "The user model, and middleware that checks what each role may do." },
+      { title: "Password reset", text: "A reset flow with a token sent by email." },
+      { title: "Student tools", text: "Favorites, notes, comments, feedback and viewing history." },
+      { title: "Three languages", text: "A translation API for Hebrew, English and French." },
     ],
-    stack: ["Node.js", "MongoDB", "REST", "Postman"],
+    stack: ["Node.js", "Express", "TypeScript", "MongoDB", "Mongoose", "Zod", "Postman"],
   },
   {
     slug: "gym-queue",
@@ -63,12 +52,7 @@ export const projects: Project[] = [
     context: "Full-stack project",
     summary:
       "A client-server system for a gym: scheduling, queue handling, and different permissions for each role.",
-    ground: "#86bfbd",
-    layers: [
-      { label: "React", ...white },
-      { label: "ASP.NET Core", ...blue },
-      { label: "SQL Server", ...navy },
-    ],
+    scene: "gym",
     built: [
       { title: "The whole system", text: "Designed and built both sides, from the React interface to the database." },
       { title: "The back end", text: "Developed the C# and ASP.NET Core server on top of SQL Server." },
@@ -84,13 +68,7 @@ export const projects: Project[] = [
     context: "StartupAI, sole developer",
     summary:
       "A chat app whose language model runs on the user's own device, so conversations never go through a network.",
-    ground: "#1d2050",
-    layers: [
-      { label: "Flutter", ...white },
-      { label: "Safety layer", ...teal },
-      { label: "Local LLM", ...blue },
-      { label: "SQLCipher", ...white },
-    ],
+    scene: "chat",
     built: [
       { title: "A local model", text: "Integrated a quantized model through llama.cpp, behind an engine that can be swapped." },
       { title: "A safety layer", text: "Fixed rules validate and filter every model response." },
@@ -105,11 +83,7 @@ export const projects: Project[] = [
     context: "Back-end developer, short-term projects",
     summary:
       "New back-end features for a software company's existing course system, across old and new .NET.",
-    ground: "#d8a48f",
-    layers: [
-      { label: "Legacy MVC", ...navy },
-      { label: ".NET Core API", ...teal },
-    ],
+    scene: "courses",
     built: [
       { title: "Work in legacy code", text: "Learned an existing MVC system quickly and extended it." },
       { title: "New services", text: "Implemented new services in .NET Core Web API." },

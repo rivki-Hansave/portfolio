@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Slabs } from "@/components/Slabs";
-import { Slideshow } from "@/components/Slideshow";
+import { Picture } from "@/components/Picture";
 import { Shell } from "@/components/Shell";
 import { findProject, projects } from "@/content/projects";
 
@@ -30,22 +30,18 @@ export default async function ProjectPage({ params }: Props) {
       intro={
         <>
           <h1 className="text-4xl leading-tight font-semibold sm:text-6xl">{project.name}</h1>
-          <p className="mt-2 text-white/80">{project.context}</p>
+          <p className="mt-2 text-soft">{project.context}</p>
           <p className="mt-5 max-w-xl text-lg">{project.summary}</p>
           {project.links?.map((link) => (
-            <a key={link.href} className="button mt-7 mr-3 border-white hover:bg-white hover:text-ink" href={link.href} target="_blank" rel="noopener">
+            <a key={link.href} className="button mt-7 mr-3 border-ink hover:bg-ink hover:text-white" href={link.href} target="_blank" rel="noopener">
               {link.label}
             </a>
           ))}
         </>
       }
     >
-      <div
-        style={{ backgroundColor: project.ground }}
-        className="flex min-h-72 items-center justify-center rounded-xl p-[6%] sm:min-h-96"
-      >
-        <Slabs layers={project.layers} className="h-full max-h-80 w-full" />
-      </div>
+      <Picture project={project} wide />
+      {project.scene && <p className="mt-3 text-sm text-soft">Illustration, not a screenshot.</p>}
 
       <h2 className="mt-16 text-3xl font-semibold">What I built</h2>
       <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
@@ -61,12 +57,13 @@ export default async function ProjectPage({ params }: Props) {
         <>
           <h2 className="mt-16 text-3xl font-semibold">The platform</h2>
           <p className="mt-2 text-soft">{project.screenshotsNote}</p>
-          <div
-            style={{ backgroundColor: project.ground }}
-            className="mt-8 flex items-center justify-center rounded-xl p-[6%]"
-          >
-            <Slideshow shots={project.screenshots} />
-          </div>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+            {project.screenshots.map((shot) => (
+              <li key={shot.name}>
+                <Image src={shot.src} alt={shot.alt} className="w-full border border-panel" />
+              </li>
+            ))}
+          </ul>
         </>
       )}
 
